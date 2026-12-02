@@ -995,15 +995,22 @@ SD.views = (() => {
     const c = child()
     const list = SD.vaccine.scheduleFor(c.birth, SD.store.vaccineDone())
     const badge = { overdue: '待补', planned: '未到', done: '已种' }
+    const rankTag = v => v.rank ? ` <span class="note" style="color:var(--primary-600)">推荐度 ${v.rank}</span>` : ''
     el.innerHTML = `
-      <div class="card"><h3>${esc(c.name)}的疫苗计划</h3><p class="note">按出生日期排程，点右侧状态切换。以社区医院通知为准。</p></div>
+      <div class="card"><h3>${esc(c.name)}的疫苗计划</h3>
+        <p class="note">免费=免疫规划一类（必打）；自费=二类（自愿自费，非"不重要"）。点条目看理由，点右侧状态切换。以社区医院通知为准。</p></div>
       ${['overdue', 'planned', 'done'].map(t => {
         const g = list.filter(v => v.status === t)
         return g.length ? `<div class="sec-title">${badge[t]}（${g.length}）</div>` + g.map(v => `
-          <div class="tl-item vac-item"><span class="nm">${esc(v.name)} 第${v.dose}剂<span class="dose"> · ${v.sched} · ${v.free ? '免费' : '自费'}</span></span>
-          <span class="vac-badge ${v.status}" data-key="${esc(v.name)}|${v.dose}">${badge[t]}</span></div>`).join('') : ''
+          <details class="card vac-item" style="padding:10px 16px;margin-bottom:6px">
+            <summary style="display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none">
+              <span style="flex:1;min-width:0">${esc(v.name)} 第${v.dose}剂${rankTag(v)}<span class="note"> · ${v.sched} · ${v.free ? '免费' : '自费'}</span></span>
+              <span class="vac-badge ${v.status}" data-key="${esc(v.name)}|${v.dose}">${badge[t]}</span>
+            </summary>
+            <p class="note" style="margin-top:8px">${v.why || ''}${v.free ? '' : '——自愿自费，是否接种请结合儿保医生建议与家庭情况。'}</p>
+          </details>`).join('') : ''
       }).join('')}`
-    el.querySelectorAll('.vac-badge').forEach(b => b.addEventListener('click', () => { SD.store.toggleVaccine(b.dataset.key); vaccine(el) }))
+    el.querySelectorAll('.vac-badge').forEach(b => b.addEventListener('click', e => { e.preventDefault(); SD.store.toggleVaccine(b.dataset.key); vaccine(el) }))
   }
 
   /* 里程碑打卡 + 第一次日记（成长 · 里程碑段） */

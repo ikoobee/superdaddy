@@ -301,4 +301,14 @@ describe('data: 字典健全性', () => {
       assert.ok(v.name && Array.isArray(v.doses) && v.doses.length > 0, `条目缺字段: ${v.name}`);
     }
   });
+
+  it('每支疫苗有说明 why；自费项必有推荐度 rank 与 why（BA58 医学内容红线）', () => {
+    for (const v of SD.DATA.vaccine) {
+      assert.ok(v.why && v.why.length > 4, `${v.name} 缺功能说明`);
+      if (!v.free) {
+        assert.ok(['高', '中', '参考'].includes(v.rank), `${v.name} 自费项缺合法推荐度`);
+        assert.ok(v.why.length > 8, `${v.name} 自费项理由过短`);
+      }
+    }
+  });
 });
