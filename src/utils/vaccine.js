@@ -9,13 +9,12 @@ SD.vaccine = {
     const done = doneKeys || []
     const t = today || new Date()
     const b = new Date(birth + 'T00:00:00')
-    const ageMo = (t.getFullYear() - b.getFullYear()) * 12 + (t.getMonth() - b.getMonth())
     const list = []
     SD.DATA.vaccine.forEach(v => v.doses.forEach(d => {
       const sched = new Date(b); sched.setMonth(sched.getMonth() + d.ageM)
       const key = `${v.name}|${d.d}`
       let status = 'planned'
-      if (ageMo >= d.ageM) status = 'overdue'      // 到龄未种 → 待补（可被 done 覆盖）
+      if (t >= sched) status = 'overdue'      // 到达排期日未种 → 待补（按显示的排期日判定，非月差——月差会提前最多 1 个月误报）；可被 done 覆盖
       if (done.includes(key)) status = 'done'
       const pad = n => String(n).padStart(2, '0')
       list.push({

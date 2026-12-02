@@ -63,6 +63,19 @@ describe('vaccine: 疫苗排程', () => {
     const n = nextVaccine('2026-09-13', [], T);
     assert.ok(n); assert.equal(n.status, 'planned');
   });
+
+  it('边界：排期日未到必为 planned，到日才 overdue（月差≠到龄，BA57 用户实测 bug）', () => {
+    // 宝宝 2026-08-09 生，4 月龄剂排 12-09；12-02 月差已是 4 但日未到——旧算法提前 7 天误报 overdue
+    const t = new Date('2026-12-02T08:00:00');
+    const list = scheduleFor('2026-08-09', [], t);
+    for (const v of list) {
+      if (v.sched > '2026-12-02') assert.equal(v.status, 'planned', `${v.name}第${v.dose}剂 排 ${v.sched} 未到日不应 overdue`);
+      else assert.equal(v.status, 'overdue', `${v.name}第${v.dose}剂 排 ${v.sched} 已到日应 overdue`);
+    }
+    // 到日当天（12-09）转 overdue
+    const onDay = scheduleFor('2026-08-09', [], new Date('2026-12-09T09:00:00'));
+    assert.ok(onDay.some(v => v.sched === '2026-12-09' && v.status === 'overdue'));
+  });
 });
 
 describe('summary: 今日汇总', () => {
