@@ -71,6 +71,14 @@ describe('vaccine: 疫苗排程', () => {
     assert.ok(n); assert.equal(n.status, 'planned');
   });
 
+  it('排程输出透传字典的 why/rank（BA58 接线缺口回归——视图读 v.why）', () => {
+    const list = scheduleFor('2026-09-13', [], T);
+    for (const v of list) {
+      assert.ok(v.why && v.why.length > 4, `${v.name}第${v.dose}剂排程输出缺 why`);
+      if (!v.free) assert.ok(['高', '中', '参考'].includes(v.rank), `${v.name} 自费排程输出缺 rank`);
+    }
+  });
+
   it('边界：排期日未到必为 planned，到日才 overdue（月差≠到龄，BA57 用户实测 bug）', () => {
     // 宝宝 2026-08-09 生，4 月龄剂排 12-09；12-02 月差已是 4 但日未到——旧算法提前 7 天误报 overdue
     const t = new Date('2026-12-02T08:00:00');

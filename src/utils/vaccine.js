@@ -18,7 +18,7 @@ SD.vaccine = {
       if (done.includes(key)) status = 'done'
       const pad = n => String(n).padStart(2, '0')
       list.push({
-        name: v.name, dose: d.d, ageM: d.ageM, free: v.free,
+        name: v.name, dose: d.d, ageM: d.ageM, free: v.free, why: v.why, rank: v.rank,
         sched: `${sched.getFullYear()}-${pad(sched.getMonth() + 1)}-${pad(sched.getDate())}`,
         status
       })
