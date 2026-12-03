@@ -8,6 +8,12 @@ SD.time = {
     const days = Math.floor((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - b) / 86400000)
     return { y, mo, d, days, totalMo: y * 12 + mo }
   },
+  /** 显示口径「第 X 天」：出生当天=第 1 天（家长语感）；内部 days 仍为医学差值（出生=0）——两口径并存，别混用 */
+  fmtDayN(days) {
+    const n = days + 1
+    return n === 30 ? '出生第 30 天（满月）' : `出生第 ${n} 天`
+  },
+
   fmtAge(p) {
     let s = ''
     if (p.y) s += p.y + '岁'

@@ -1716,7 +1716,7 @@ SD.views = (() => {
       !SD.store.recordsOf().some(o => (o.type === 'food-ok' || o.type === 'food-react') && o.name === r.name))
     const text =
 `【${c.name}的今日交接卡】${SD.time.todayStr()}
-年龄：${SD.time.fmtAge(p)}（第 ${p.days} 天）
+年龄：${SD.time.fmtAge(p)}（${SD.time.fmtDayN(p.days)}）
 今日喂养：共 ${s.feedCount} 次（亲喂 ${s.nurseCount} · 奶粉 ${s.formulaCount}${s.formulaMl ? ` · 奶粉共 ${s.formulaMl}ml` : ''}）
 今日睡眠：${(s.sleepMinutes / 60).toFixed(1)} 小时
 尿 ${s.pee} 次 / 便 ${s.poop} 次 / 维生素D ${s.vitd ? '已补' : '❗未补'}

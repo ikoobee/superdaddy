@@ -18,6 +18,13 @@ describe('time: 日龄计算', () => {
     assert.equal(p.y, 0); assert.equal(p.mo, 0);
   });
 
+  it('fmtDayN：显示口径=出生当天第 1 天（家长语感）；内部 days 保持医学口径第 0 天（BA59）', () => {
+    assert.equal(SD.time.fmtDayN(0), '出生第 1 天');           // 出生当天
+    assert.equal(SD.time.fmtDayN(29), '出生第 30 天（满月）');   // 满月当天
+    assert.equal(SD.time.fmtDayN(99), '出生第 100 天');
+    assert.equal(SD.time.fmtDayN(364), '出生第 365 天');
+  });
+
   it('跨月借位：8-31 生，9-30 查 → 30 天', () => {
     const p = ageParts('2026-08-31', new Date('2026-09-30T10:00:00'));
     assert.equal(p.days, 30);
