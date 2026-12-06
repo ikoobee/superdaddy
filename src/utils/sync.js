@@ -60,6 +60,8 @@ SD.sync = (() => {
 
   async function pushState(state, room, pass) {
     const blob = await encryptJSON(state, room, pass)
+    /* 容量预警：密文 >6MB（上限 8MB）——数据已近天花板，提示导出归档（A1 配套） */
+    if (blob.length > 6 * 1024 * 1024) SD.ui.toast('数据量已接近同步上限（约 2 年记录）——建议导出备份；明细归档功能规划中')
     const res = await fetch(`${RELAY}/r/${room}`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ blob }),

@@ -1,8 +1,8 @@
 /* superdaddy-sync —— 端到端加密同步的密文中转（零知识）
    只存客户端加密后的密文（AES-256-GCM），服务器无密钥、无法解密。
    协议：GET /r/:room → {at,blob} | 404 空；POST /r/:room {blob} → {ok,at}
-   防护：房间码 16 位无易混字符（=KV 键即鉴权）；每房间 10 写/分钟（isolate 级尽力）；密文 ≤2MB；90 天无写自动过期 */
-const MAX_BODY = 2 * 1024 * 1024
+   防护：房间码 16 位无易混字符（=KV 键即鉴权）；每房间 10 写/分钟（isolate 级尽力）；密文 ≤8MB（约 3 年数据量，KV 单值真实上限 25MB）；90 天无写自动过期 */
+const MAX_BODY = 8 * 1024 * 1024
 const TTL_SECONDS = 90 * 86400
 const ROOM_RE = /^[2-9A-HJ-NP-Z]{16}$/
 const BLOB_RE = /^[A-Za-z0-9+/]{16,}={0,2}\.[A-Za-z0-9+/]{16,}={0,2}$/
